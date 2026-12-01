@@ -256,6 +256,18 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .tab:not(.active):hover{transform:translateY(-1px);box-shadow:none}
 .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px;align-items:stretch}
 /* zaślepki kart, dopóki menu nie przyjdzie z bazy */
+/* ---------- zimowy wystrój: śnieg (panel → «Меню» → karta «Знижка, тубус і сніг») ----------
+   Klasa .winter na <body> włącza się z panelu; własny obrazek nadpisuje --snow. */
+:root{--snow:url('snow.webp')}
+.winter .dish::after{content:"";position:absolute;left:-4px;right:-4px;top:-7px;height:48px;z-index:3;pointer-events:none;
+  background:var(--snow) center top / 100% auto no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.winter .btn.snowy,.winter .pre-strip button.snowy{position:relative}
+/* na przyciskach czapa trochę spłaszczona, żeby sople nie zasłaniały napisu */
+.winter .snowy::after{content:"";position:absolute;left:-6px;right:-6px;top:-11px;height:24px;z-index:3;pointer-events:none;
+  background:var(--snow) center top / 100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+/* pod górnym paskiem: śnieg leży na krawędzi, sople zwisają nad stroną */
+.winter header::after{content:"";position:absolute;left:0;right:0;top:100%;margin-top:-13px;height:40px;pointer-events:none;
+  background:var(--snow) left top / 210px auto repeat-x;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
 /* przedsprzedaż na święto */
 .pre-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   border:1.5px solid var(--red);background:rgba(241,67,43,.09);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:.92rem;line-height:1.45}
@@ -827,7 +839,7 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
       <h1 class="disp reveal d1"><span data-i18n="hero_t1">Sushi,</span><span class="t-red" data-i18n="hero_t1b">robione</span><span class="hand"><span data-i18n="hero_t2">z sercem</span> <svg class="hrt" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-9c-1.3-3 .8-6.3 3.9-6.3 2 0 3.7 1.2 5.1 3.2 1.4-2 3.1-3.2 5.1-3.2 3.1 0 5.2 3.3 3.9 6.3-2 4.4-9 9-9 9z"/></svg></span></h1>
       <p class="sub reveal d2" data-i18n="hero_sub">Świeże rolki, zestawy i sushi burgery z dostawą pod drzwi. Ponad 70 pozycji — wybierz swoje ulubione.</p>
       <div class="hero-cta reveal d3">
-        <a href="#menu" class="btn btn-red"><span data-i18n="hero_cta1">Zamawiam!</span><span class="cta-arr"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a>
+        <a href="#menu" class="btn btn-red snowy"><span data-i18n="hero_cta1">Zamawiam!</span><span class="cta-arr"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a>
         <a href="#imprezy" class="btn"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M8 21l3-11 6 6-9 5zM11 10l1.5-4.5M14.5 13.5L19 12M13 7.5l.7-2.3M17 9l2-1"/></svg></i><span data-i18n="hero_cta2">Sushi na imprezę</span></a>
       </div>
       <div class="hero-cards reveal d3">
@@ -1047,7 +1059,7 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   </div>
 </footer>
 
-<button class="cart-fab" id="cartFab" onclick="openDrawer(true)">
+<button class="cart-fab snowy" id="cartFab" onclick="openDrawer(true)">
   <i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M5.5 9h13M6.5 9l1.2 9.2a2 2 0 0 0 2 1.8h4.6a2 2 0 0 0 2-1.8L17.5 9M9 9l1.6-4.5M15 9l-1.6-4.5"/></svg></i><span id="fabTotal">0 zł</span><span class="cnt" id="fabCnt">0</span>
 </button>
 
@@ -2072,7 +2084,7 @@ function preUI(){
     } else if(preOpen() && !ONSITE){
       ps.style.display = '';
       /* ręka «klikaj tutaj» wskazuje na przycisk */
-      ps.innerHTML = `<span>${preFill(t.pre_strip)}</span><span class="pre-go"><svg class="pre-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><button type="button" class="go" onclick="preEnter()">${preFill(t.pre_btn)}</button></span>`;
+      ps.innerHTML = `<span>${preFill(t.pre_strip)}</span><span class="pre-go"><svg class="pre-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><button type="button" class="go snowy" onclick="preEnter()">${preFill(t.pre_btn)}</button></span>`;
     } else ps.style.display = 'none';
   }
   const pf = $('#preField');
@@ -3381,6 +3393,12 @@ applyOnsiteMode();
         TUBE_SWAP = mx.tube_swap !== false;           /* brak wartości = podmiana włączona */
         var tp = parseInt(mx.tube_price, 10);
         if(ms && !isNaN(tp) && tp >= 0){ TUBE_PRICE = tp; TUBE_PRICE_PANEL = true; }
+        /* śnieg: włącznik, opcjonalna data końca i własny obrazek (ta sama karta w panelu) */
+        var snowOn = mx.snow_on === true || mx.snow_on === 'true';
+        var snowUntil = String(mx.snow_until || '').trim();
+        if(snowOn && /^\d{4}-\d{2}-\d{2}$/.test(snowUntil) && warsawDate(0) > snowUntil) snowOn = false;
+        document.body.classList.toggle('winter', snowOn);
+        if(mx.snow_img) document.documentElement.style.setProperty('--snow', 'url("' + String(mx.snow_img).replace(/["\\]/g, '') + '")');
         /* rabat na całe menu (ta sama karta w panelu) */
         DISC = {
           on: mx.disc_on === true || mx.disc_on === 'true',
