@@ -274,15 +274,10 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
    zimą mniej zaokrąglone, żeby pod śniegiem nie było szpar */
 .winter .dish{overflow:visible;border-top-left-radius:7px;border-top-right-radius:7px}
 .winter .dish .dish-img{border-radius:7px 7px 0 0}
-.winter .dish::after,.winter [data-sncap]::after,.winter .snowy::after{content:"";position:absolute;top:0;z-index:3;pointer-events:none;
+.winter .dish::after,.winter .snowy::after{content:"";position:absolute;top:0;z-index:3;pointer-events:none;
   aspect-ratio:var(--sar);background:var(--simg) center bottom / 100% 100% no-repeat;
   transform:translateY(calc(-1% * var(--sb) + var(--sov, 4px))) scaleX(var(--sfx, 1))}
-.winter .dish::after,.winter [data-sncap]::after{left:var(--snl, -5px);right:var(--snr, -5px);--sov:6px}
-/* bloki w zamówieniu («Twoje zamówienie», formularz): szerokie, więc kilka czap obok siebie
-   o stałej wysokości (round — tyle całych czap, ile się zmieści), zamiast jednej rozciągniętej */
-.winter [data-sncap]{position:relative;border-top-left-radius:8px;border-top-right-radius:8px}
-.winter [data-sncap]::after{aspect-ratio:auto;height:46px;background-size:auto 100%;background-repeat:round no-repeat}
-.winter .order-grid{margin-top:26px}
+.winter .dish::after{left:var(--snl, -5px);right:var(--snr, -5px);--sov:6px}
 .winter .btn.snowy,.winter .pre-strip button.snowy{position:relative}
 /* zaspa nie wyższa niż 34 px — na szerokich przyciskach nie zasłania sąsiednich napisów */
 .winter .snowy::after{left:var(--spl, 20px);width:min(var(--spw, 46%), 130px, calc(34px * var(--sar)));--sov:3px}
@@ -969,13 +964,13 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   <div class="container checkout-body">
     <p class="co-sub" data-i18n="order_sub">Wypełnij formularz — oddzwonimy, aby potwierdzić zamówienie.</p>
     <div class="order-grid">
-      <div class="panel order-side reveal" data-sncap="sum">
+      <div class="panel order-side reveal">
         <h3 class="disp" style="font-size:1.35rem;margin-bottom:14px" data-i18n="your_order">Twoje zamówienie</h3>
         <div class="summary-lines" id="sumLines"></div>
         <div class="sum-total"><span data-i18n="total">Razem</span><span id="sumTotal">0 zł</span></div>
         <p class="min-hint" id="minHint"></p>
       </div>
-      <div class="panel reveal d1" data-sncap="form">
+      <div class="panel reveal d1">
         <div class="table-badge" id="onsiteBadge" style="display:none">
           <span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v4H3zM5 7v14h14V7M9 11h6"/></svg></span>
           <span class="tb-txt"><b data-i18n="on_badge">Zamówienie na miejscu</b></span>
@@ -1044,7 +1039,7 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
         </div>
         <div class="field"><label data-i18n="f_notes">Uwagi (opcjonalnie)</label><textarea id="fNotes" placeholder="np. bez wasabi, dodatkowe pałeczki…"></textarea></div>
         <p class="closed-note" id="closedNote"></p>
-        <button class="btn btn-red snowy" data-snkey="submit" id="submitBtn" onclick="submitOrder()"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 11.5L20 4l-4.5 16-4-6.5-7-2z"/><path d="M11.5 13.5L20 4"/></svg></i><span data-i18n="submit">Zamawiam</span></button>
+        <button class="btn btn-red" id="submitBtn" onclick="submitOrder()"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 11.5L20 4l-4.5 16-4-6.5-7-2z"/><path d="M11.5 13.5L20 4"/></svg></i><span data-i18n="submit">Zamawiam</span></button>
         <p class="err" id="formErr"></p>
         <p class="or-ig"><span data-i18n="or_ig">lub napisz do nas:</span><a href="https://instagram.com/sushi_shark_jg" target="_blank" rel="noopener"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="1.1" fill="currentColor" stroke="none"/></svg></i> @sushi_shark_jg</a></p>
       </div>
@@ -1097,7 +1092,7 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   <div class="drawer-body" id="drawerBody"></div>
   <div class="drawer-foot">
     <div class="sum-total"><span data-i18n="total">Razem</span><span id="drawerTotal">0 zł</span></div>
-    <button class="btn btn-red snowy" data-snkey="go" onclick="goToOrder()"><span data-i18n="cart_go">Przejdź do zamówienia</span><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></button>
+    <button class="btn btn-red" onclick="goToOrder()"><span data-i18n="cart_go">Przejdź do zamówienia</span><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></button>
   </div>
 </aside>
 
@@ -2568,14 +2563,6 @@ function snowCard(p){
   };
 }
 function snowDress(){
-  document.querySelectorAll('[data-sncap]').forEach(function(el){
-    const h = snowHash('p' + el.dataset.sncap);
-    for(let i = 1; i <= 3; i++) el.classList.remove('sn-c' + i);
-    el.classList.add('sn-c' + (h % 3 + 1));
-    el.style.setProperty('--snl', '-' + (3 + (h >>> 4) % 7) + 'px');
-    el.style.setProperty('--snr', '-' + (3 + (h >>> 9) % 7) + 'px');
-    el.style.setProperty('--sfx', (h >>> 14) & 1 ? -1 : 1);
-  });
   document.querySelectorAll('.snowy[data-snkey]').forEach(function(el){
     const h = snowHash('b' + el.dataset.snkey);
     for(let i = 1; i <= 6; i++) el.classList.remove('sn-p' + i);
