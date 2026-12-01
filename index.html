@@ -257,20 +257,27 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px;align-items:stretch}
 /* zaślepki kart, dopóki menu nie przyjdzie z bazy */
 /* ---------- zimowy wystrój: śnieg (panel → «Меню» → karta «Знижка, тубус і сніг») ----------
-   Klasa .winter na <body> włącza się z panelu. Obrazki wycięte z prawdziwego śniegu:
-   snow-cap.webp — czapa na kartach (masa kończy się na 58,8% wysokości, niżej sople),
-   snow-pile.webp — zaspa na przyciskach (dół zaspy na 86,2%). Dół śniegu wypada 3–4 px
-   poniżej górnej krawędzi — śnieg leży, a nie wisi nad elementem. */
+   Klasa .winter na <body> włącza się z panelu. Kawałki wycięte z prawdziwego śniegu (arkusz od
+   właściciela): 3 czapy na karty, 6 zasp na przyciski. Każda karta i przycisk losuje swój kawałek,
+   przesunięcie i odbicie (stałe do przeładowania strony). --sb = gdzie kończy się masa śniegu
+   (niżej już sople), więc dół śniegu wypada 3–5 px poniżej krawędzi — śnieg leży, nie wisi. */
+.sn-c1{--simg:url('snow-cap1.webp');--sar:587/156;--sb:70.5}
+.sn-c2{--simg:url('snow-cap2.webp');--sar:588/156;--sb:59}
+.sn-c3{--simg:url('snow-cap3.webp');--sar:360/117;--sb:47.9}
+.sn-p1{--simg:url('snow-pile1.webp');--sar:255/87;--sb:86.2}
+.sn-p2{--simg:url('snow-pile2.webp');--sar:499/157;--sb:91.7}
+.sn-p3{--simg:url('snow-pile3.webp');--sar:120/64;--sb:85.9}
+.sn-p4{--simg:url('snow-pile4.webp');--sar:137/69;--sb:88.4}
+.sn-p5{--simg:url('snow-pile5.webp');--sar:108/54;--sb:85.2}
+.sn-p6{--simg:url('snow-pile6.webp');--sar:432/136;--sb:91.2}
 .winter .dish{overflow:visible}
 .winter .dish .dish-img{border-radius:var(--r) var(--r) 0 0}
-.winter .dish::after{content:"";position:absolute;top:0;left:5px;right:5px;z-index:3;pointer-events:none;
-  aspect-ratio:592/160;background:url('snow-cap.webp') center top / 100% 100% no-repeat;
-  transform:translateY(calc(-58.8% + 5px))}
+.winter .dish::after,.winter .snowy::after{content:"";position:absolute;top:0;z-index:3;pointer-events:none;
+  aspect-ratio:var(--sar);background:var(--simg) center bottom / 100% 100% no-repeat;
+  transform:translateY(calc(-1% * var(--sb) + var(--sov, 4px))) scaleX(var(--sfx, 1))}
+.winter .dish::after{left:var(--snl, 5px);right:var(--snr, 5px);--sov:5px}
 .winter .btn.snowy,.winter .pre-strip button.snowy{position:relative}
-.winter .snowy::after{content:"";position:absolute;top:0;left:20px;width:min(44%,104px);z-index:3;pointer-events:none;
-  aspect-ratio:255/87;background:url('snow-pile.webp') center bottom / 100% 100% no-repeat;
-  transform:translateY(calc(-86.2% + 3px))}
-.winter .pre-strip button.snowy::after{left:12px}
+.winter .snowy::after{left:var(--spl, 20px);width:min(var(--spw, 46%), 130px);--sov:3px}
 /* lekki śnieg z nieba: drobne miękkie płatki, nie przeszkadzają w klikaniu */
 #snowfall{position:fixed;inset:0;pointer-events:none;z-index:850;overflow:hidden}
 #snowfall i{position:absolute;top:-12px;border-radius:50%;
@@ -849,7 +856,7 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
       <h1 class="disp reveal d1"><span data-i18n="hero_t1">Sushi,</span><span class="t-red" data-i18n="hero_t1b">robione</span><span class="hand"><span data-i18n="hero_t2">z sercem</span> <svg class="hrt" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-9c-1.3-3 .8-6.3 3.9-6.3 2 0 3.7 1.2 5.1 3.2 1.4-2 3.1-3.2 5.1-3.2 3.1 0 5.2 3.3 3.9 6.3-2 4.4-9 9-9 9z"/></svg></span></h1>
       <p class="sub reveal d2" data-i18n="hero_sub">Świeże rolki, zestawy i sushi burgery z dostawą pod drzwi. Ponad 70 pozycji — wybierz swoje ulubione.</p>
       <div class="hero-cta reveal d3">
-        <a href="#menu" class="btn btn-red snowy"><span data-i18n="hero_cta1">Zamawiam!</span><span class="cta-arr"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a>
+        <a href="#menu" class="btn btn-red snowy" data-snkey="hero"><span data-i18n="hero_cta1">Zamawiam!</span><span class="cta-arr"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a>
         <a href="#imprezy" class="btn"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M8 21l3-11 6 6-9 5zM11 10l1.5-4.5M14.5 13.5L19 12M13 7.5l.7-2.3M17 9l2-1"/></svg></i><span data-i18n="hero_cta2">Sushi na imprezę</span></a>
       </div>
       <div class="hero-cards reveal d3">
@@ -1069,7 +1076,7 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   </div>
 </footer>
 
-<button class="cart-fab snowy" id="cartFab" onclick="openDrawer(true)">
+<button class="cart-fab snowy" data-snkey="cart" id="cartFab" onclick="openDrawer(true)">
   <i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M5.5 9h13M6.5 9l1.2 9.2a2 2 0 0 0 2 1.8h4.6a2 2 0 0 0 2-1.8L17.5 9M9 9l1.6-4.5M15 9l-1.6-4.5"/></svg></i><span id="fabTotal">0 zł</span><span class="cnt" id="fabCnt">0</span>
 </button>
 
@@ -2094,7 +2101,8 @@ function preUI(){
     } else if(preOpen() && !ONSITE){
       ps.style.display = '';
       /* ręka «klikaj tutaj» wskazuje na przycisk */
-      ps.innerHTML = `<span>${preFill(t.pre_strip)}</span><span class="pre-go"><svg class="pre-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><button type="button" class="go snowy" onclick="preEnter()">${preFill(t.pre_btn)}</button></span>`;
+      ps.innerHTML = `<span>${preFill(t.pre_strip)}</span><span class="pre-go"><svg class="pre-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><button type="button" class="go snowy" data-snkey="pre" onclick="preEnter()">${preFill(t.pre_btn)}</button></span>`;
+      snowDress();
     } else ps.style.display = 'none';
   }
   const pf = $('#preField');
@@ -2330,7 +2338,7 @@ function renderMenu(){
   }
   grid.className = 'menu-grid';
   grid.innerHTML = list.map(p=>`
-    <div class="dish${p.promo?' promo':''}${p.out?' out':''}" onclick="openDish('${p.id}')">
+    <div class="dish${p.promo?' promo':''}${p.out?' out':''} ${snowCard(p).cls}" style="${snowCard(p).style}" onclick="openDish('${p.id}')">
       <div class="dish-img${tubeCover(p, !!tubePick[p.id])?' cover':''}">
         <img src="${tubeImgSrc(p, !!tubePick[p.id])}" alt="${p.name}" loading="lazy">
         ${(p.promo||isSale(p)||p.neu)?`<span class="dish-badges">${p.promo?`<span class="promo-badge">${T[lang].promo_badge}</span>`:''}${isSale(p)?`<span class="sale-badge">${discEffective(p) ? '-' + DISC.pct + '%' : T[lang].sale_badge}</span>`:''}${p.neu?`<span class="new-badge">${T[lang].new_badge}</span>`:''}</span>`:''}
@@ -2534,6 +2542,33 @@ function salePrice(p){
   const own = ownSalePrice(p), d = discPrice(p);
   if(own && d) return Math.min(own, d);
   return own || d;
+}
+/* Śnieg «chaotycznie»: każda karta i przycisk losuje swój kawałek, przesunięcie i odbicie.
+   Ziarno losujemy raz na otwarcie strony — przy przerysowaniu menu nic nie skacze. */
+const SNOW_SEED = Math.floor(Math.random() * 1e9);
+function snowHash(key){
+  let h = SNOW_SEED >>> 0;
+  for(let i = 0; i < key.length; i++) h = (Math.imul(h ^ key.charCodeAt(i), 2654435761) + 0x9e3779b9) >>> 0;
+  return h;
+}
+function snowCard(p){
+  const h = snowHash('c' + (p && p.id));
+  return {
+    cls: 'sn-c' + (h % 3 + 1),
+    style: `--snl:${4 + (h >>> 4) % 12}px;--snr:${4 + (h >>> 9) % 12}px;--sfx:${(h >>> 14) & 1 ? -1 : 1}`
+  };
+}
+function snowDress(){
+  document.querySelectorAll('.snowy[data-snkey]').forEach(function(el){
+    const h = snowHash('b' + el.dataset.snkey);
+    for(let i = 1; i <= 6; i++) el.classList.remove('sn-p' + i);
+    el.classList.add('sn-p' + (h % 6 + 1));
+    /* szerokość 40–55% przycisku, położenie tylko na płaskiej części (bez zaokrąglonych końców) */
+    const w = 40 + (h >>> 11) % 16;
+    el.style.setProperty('--spw', w + '%');
+    el.style.setProperty('--spl', (9 + (h >>> 5) % Math.max(1, 82 - w - 9)) + '%');
+    el.style.setProperty('--sfx', (h >>> 17) & 1 ? -1 : 1);
+  });
 }
 /* śnieg z nieba: ~28 drobnych płatków o losowej wielkości, szybkości i znoszeniu */
 function snowFall(on){
@@ -3425,6 +3460,7 @@ applyOnsiteMode();
         var snowUntil = String(mx.snow_until || '').trim();
         if(snowOn && /^\d{4}-\d{2}-\d{2}$/.test(snowUntil) && warsawDate(0) > snowUntil) snowOn = false;
         document.body.classList.toggle('winter', snowOn);
+        snowDress();
         snowFall(snowOn && mx.snow_fall !== false && mx.snow_fall !== 'false');
         /* rabat na całe menu (ta sama karta w panelu) */
         DISC = {
