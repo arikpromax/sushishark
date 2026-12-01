@@ -257,20 +257,27 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px;align-items:stretch}
 /* zaślepki kart, dopóki menu nie przyjdzie z bazy */
 /* ---------- zimowy wystrój: śnieg (panel → «Меню» → karta «Знижка, тубус і сніг») ----------
-   Klasa .winter na <body> włącza się z panelu; własny obrazek nadpisuje --snow. */
-:root{--snow:url('snow.webp')}
-/* Śnieg ma leżeć na krawędzi, nie wisieć nad nią: dolna linia czapy (54% wysokości obrazka,
-   niżej już tylko sople) wypada 3–4 px poniżej górnej krawędzi elementu. Szerokość tylko na
-   płaskiej części — bez zaokrąglonych rogów, żeby końce czapy nie wisiały w powietrzu. */
+   Klasa .winter na <body> włącza się z panelu. Obrazki wycięte z prawdziwego śniegu:
+   snow-cap.webp — czapa na kartach (masa kończy się na 58,8% wysokości, niżej sople),
+   snow-pile.webp — zaspa na przyciskach (dół zaspy na 86,2%). Dół śniegu wypada 3–4 px
+   poniżej górnej krawędzi — śnieg leży, a nie wisi nad elementem. */
 .winter .dish{overflow:visible}
 .winter .dish .dish-img{border-radius:var(--r) var(--r) 0 0}
-.winter .dish::after,.winter .snowy::after{content:"";position:absolute;top:0;z-index:3;pointer-events:none;
-  aspect-ratio:492/94;background:var(--snow) center top / 100% 100% no-repeat;
-  filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
-.winter .dish::after{left:9px;right:9px;transform:translateY(calc(-54% + 4px))}
+.winter .dish::after{content:"";position:absolute;top:0;left:5px;right:5px;z-index:3;pointer-events:none;
+  aspect-ratio:592/160;background:url('snow-cap.webp') center top / 100% 100% no-repeat;
+  transform:translateY(calc(-58.8% + 5px))}
 .winter .btn.snowy,.winter .pre-strip button.snowy{position:relative}
-.winter .snowy::after{left:20px;right:20px;transform:translateY(calc(-54% + 3px))}
-.winter .pre-strip button.snowy::after{left:13px;right:13px}
+.winter .snowy::after{content:"";position:absolute;top:0;left:20px;width:min(44%,104px);z-index:3;pointer-events:none;
+  aspect-ratio:255/87;background:url('snow-pile.webp') center bottom / 100% 100% no-repeat;
+  transform:translateY(calc(-86.2% + 3px))}
+.winter .pre-strip button.snowy::after{left:12px}
+/* lekki śnieg z nieba: drobne miękkie płatki, nie przeszkadzają w klikaniu */
+#snowfall{position:fixed;inset:0;pointer-events:none;z-index:850;overflow:hidden}
+#snowfall i{position:absolute;top:-12px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 72%);
+  animation:snowFall linear infinite}
+@keyframes snowFall{0%{transform:translate3d(0,-12px,0)}100%{transform:translate3d(var(--dx),105vh,0)}}
+@media (prefers-reduced-motion:reduce){#snowfall{display:none}}
 /* przedsprzedaż na święto */
 .pre-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   border:1.5px solid var(--red);background:rgba(241,67,43,.09);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:.92rem;line-height:1.45}
@@ -2528,6 +2535,23 @@ function salePrice(p){
   if(own && d) return Math.min(own, d);
   return own || d;
 }
+/* śnieg z nieba: ~28 drobnych płatków o losowej wielkości, szybkości i znoszeniu */
+function snowFall(on){
+  let box = document.getElementById('snowfall');
+  if(!on){ if(box) box.remove(); return; }
+  if(box) return;
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  box = document.createElement('div'); box.id = 'snowfall'; box.setAttribute('aria-hidden', 'true');
+  let h = '';
+  for(let i = 0; i < 28; i++){
+    const size = (2 + Math.random() * 4.5).toFixed(1), dur = (10 + Math.random() * 12).toFixed(1);
+    h += `<i style="left:${(Math.random() * 100).toFixed(2)}%;width:${size}px;height:${size}px;` +
+         `opacity:${(.35 + Math.random() * .5).toFixed(2)};animation-duration:${dur}s;` +
+         `animation-delay:-${(Math.random() * 22).toFixed(1)}s;--dx:${Math.round(Math.random() * 70 - 35)}px"></i>`;
+  }
+  box.innerHTML = h;
+  document.body.appendChild(box);
+}
 /* pasek nad menu: «Rabat -10% na całe menu (oprócz: Napoje, Sosy)» */
 function discUI(){
   const el = $('#discStrip'); if(!el) return;
@@ -3396,12 +3420,12 @@ applyOnsiteMode();
         TUBE_SWAP = mx.tube_swap !== false;           /* brak wartości = podmiana włączona */
         var tp = parseInt(mx.tube_price, 10);
         if(ms && !isNaN(tp) && tp >= 0){ TUBE_PRICE = tp; TUBE_PRICE_PANEL = true; }
-        /* śnieg: włącznik, opcjonalna data końca i własny obrazek (ta sama karta w panelu) */
+        /* śnieg: włącznik, śnieg z nieba i opcjonalna data końca (ta sama karta w panelu) */
         var snowOn = mx.snow_on === true || mx.snow_on === 'true';
         var snowUntil = String(mx.snow_until || '').trim();
         if(snowOn && /^\d{4}-\d{2}-\d{2}$/.test(snowUntil) && warsawDate(0) > snowUntil) snowOn = false;
         document.body.classList.toggle('winter', snowOn);
-        if(mx.snow_img) document.documentElement.style.setProperty('--snow', 'url("' + String(mx.snow_img).replace(/["\\]/g, '') + '")');
+        snowFall(snowOn && mx.snow_fall !== false && mx.snow_fall !== 'false');
         /* rabat na całe menu (ta sama karta w panelu) */
         DISC = {
           on: mx.disc_on === true || mx.disc_on === 'true',
