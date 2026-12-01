@@ -270,12 +270,14 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .sn-p4{--simg:url('snow-pile4.webp');--sar:137/69;--sb:88.4}
 .sn-p5{--simg:url('snow-pile5.webp');--sar:108/54;--sb:85.2}
 .sn-p6{--simg:url('snow-pile6.webp');--sar:432/136;--sb:91.2}
-.winter .dish{overflow:visible}
-.winter .dish .dish-img{border-radius:var(--r) var(--r) 0 0}
+/* karta: śnieg obejmuje całą górę — trochę szerszy od karty i zwisa na boki; górne rogi
+   zimą mniej zaokrąglone, żeby pod śniegiem nie było szpar */
+.winter .dish{overflow:visible;border-top-left-radius:7px;border-top-right-radius:7px}
+.winter .dish .dish-img{border-radius:7px 7px 0 0}
 .winter .dish::after,.winter .snowy::after{content:"";position:absolute;top:0;z-index:3;pointer-events:none;
   aspect-ratio:var(--sar);background:var(--simg) center bottom / 100% 100% no-repeat;
   transform:translateY(calc(-1% * var(--sb) + var(--sov, 4px))) scaleX(var(--sfx, 1))}
-.winter .dish::after{left:var(--snl, 5px);right:var(--snr, 5px);--sov:5px}
+.winter .dish::after{left:var(--snl, -5px);right:var(--snr, -5px);--sov:6px}
 .winter .btn.snowy,.winter .pre-strip button.snowy{position:relative}
 .winter .snowy::after{left:var(--spl, 20px);width:min(var(--spw, 46%), 130px);--sov:3px}
 /* lekki śnieg z nieba: drobne miękkie płatki, nie przeszkadzają w klikaniu */
@@ -2555,7 +2557,8 @@ function snowCard(p){
   const h = snowHash('c' + (p && p.id));
   return {
     cls: 'sn-c' + (h % 3 + 1),
-    style: `--snl:${4 + (h >>> 4) % 12}px;--snr:${4 + (h >>> 9) % 12}px;--sfx:${(h >>> 14) & 1 ? -1 : 1}`
+    /* od −3 do −9 px: czapa wychodzi poza kartę z obu stron, każda trochę inaczej */
+    style: `--snl:-${3 + (h >>> 4) % 7}px;--snr:-${3 + (h >>> 9) % 7}px;--sfx:${(h >>> 14) & 1 ? -1 : 1}`
   };
 }
 function snowDress(){
