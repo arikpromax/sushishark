@@ -211,23 +211,25 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 /* ===== hero ===== */
 /* pierwszy blok na całą wysokość ekranu, tekst na środku wysokości, dużo powietrza */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 48px;overflow:hidden;position:relative;
-  background:linear-gradient(180deg,#0B0908 0%,#0B0908 80%,rgba(11,9,8,0) 100%)}   /* ciepły czarny jak krawędzie zdjęcia; na dole miękko przechodzi w metalowe tło strony */
+  background:linear-gradient(180deg,#0B0908 0%,#0B0908 62%,rgba(11,9,8,0) 100%)}   /* ciepły czarny jak krawędzie zdjęcia; dolna ~⅓ długo i miękko przechodzi w metalowe tło strony */
 .hero > .container{width:min(1180px,92%);max-width:none}
 .hero-grid > div{max-width:640px}
-/* jedno ciemne zdjęcie na cały blok, bardzo powolne przybliżenie; z lewej ciemniej pod tekst */
+/* warstwa zdjęcia: dół bloku płynnie rozpływa się w tło strony (bez ciemnego pasa) */
 .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
-/* zdjęcie w lustrzanym odbiciu na cały blok, bez przycinania i bez masek: jego czarna strona jest z lewej
-   i zlewa się z tłem pod tekstem, deska z sushi, sos i pałeczki są po prawej w całości */
-.hero-bg img{position:absolute;top:0;right:-11vw;left:auto;height:100%;width:auto;min-width:100%;max-width:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+/* zdjęcie w lustrzanym odbiciu: czarna strona z lewej pod tekstem, deska z sushi, sos i pałeczki po prawej w całości;
+   zaczyna się pod nagłówkiem (nic nie chowa się pod nim) i ma miękką górną krawędź */
+.hero-bg img{position:absolute;top:77px;right:-11vw;left:auto;height:calc(100% - 77px);width:auto;min-width:100%;max-width:none;
   aspect-ratio:2000/1125;object-fit:cover;object-position:100% center;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%);mask-image:linear-gradient(90deg,transparent 0%,#000 16%);
-  transform-origin:60% 50%;animation:heroZoom 26s ease-out both}
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%),linear-gradient(180deg,transparent 0%,#000 10%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 16%),linear-gradient(180deg,transparent 0%,#000 10%);
+  mask-composite:intersect;
+  transform-origin:60% 0%;animation:heroZoom 26s ease-out both}
+body.addr-on .hero-bg img{top:111px;height:calc(100% - 111px)}   /* pod paskiem «Nowy adres» */
 @keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .hero-bg::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(11,9,8,.7) 0%,rgba(11,9,8,.35) 30%,rgba(11,9,8,0) 50%),
-             linear-gradient(0deg,#0B0908 0%,rgba(11,9,8,0) 22%),
-             linear-gradient(180deg,rgba(11,9,8,.55) 0%,rgba(11,9,8,0) 20%)}
+  background:linear-gradient(90deg,rgba(11,9,8,.7) 0%,rgba(11,9,8,.35) 30%,rgba(11,9,8,0) 50%)}
 .hero .container{position:relative;z-index:1}
 /* menu zaraz pod pierwszym blokiem — bez dużej pustej przerwy */
 #menu{padding-top:20px}
@@ -236,23 +238,22 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 }
 /* niski szeroki ekran (telefon poziomo, małe okno): zdjęcie mniejsze, w prawym dolnym rogu, całe obok tekstu */
 @media (max-width:900px) and (orientation:landscape){
-  .hero-bg img{top:auto;bottom:0;right:-7vw;width:92vw;height:auto;min-width:0;
+  .hero-bg img,body.addr-on .hero-bg img{top:auto;bottom:0;right:-7vw;width:92vw;height:auto;min-width:0;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%),linear-gradient(180deg,transparent 0%,#000 14%);
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent 0%,#000 16%),linear-gradient(180deg,transparent 0%,#000 14%);
     mask-composite:intersect}
 }
-/* telefon pionowo: zdjęcie u góry, dół deski odchodzi w prawo, tekst z lewej na dole na czarnym */
+/* telefon pionowo: zdjęcie u góry pod nagłówkiem, dół deski odchodzi w prawo, tekst z lewej na dole na czarnym;
+   prawe 29% zdjęcia (sos i pałeczki) poza ekranem — w kadrze cała deska, nic nie jest przecięte w pół */
 @media (max-width:760px) and (orientation:portrait){
-  /* prawe 29% zdjęcia (sos i pałeczki) poza ekranem — w kadrze cała deska, nic nie jest przecięte w pół */
-  /* zdjęcie zaczyna się pod nagłówkiem (nie chowa się pod nim) i ma miękką górną krawędź */
   .hero-bg img{top:76px;right:0;width:auto;min-width:0;height:54%;translate:29% 0;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%),linear-gradient(180deg,transparent 0%,#000 9%,#000 52%,transparent 97%);
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent 0%,#000 12%),linear-gradient(180deg,transparent 0%,#000 9%,#000 52%,transparent 97%);
     mask-composite:intersect}
-  body.addr-on .hero-bg img{top:106px}   /* pod paskiem «Nowy adres» */
-  .hero-bg::after{background:linear-gradient(180deg,rgba(11,9,8,.5) 0%,rgba(11,9,8,0) 20%)}
+  body.addr-on .hero-bg img{top:106px;height:54%}
+  .hero-bg::after{background:none}
 }
 @media (prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
 .hero-img{position:absolute;right:-4%;top:15%;width:min(76vw,520px);z-index:0;pointer-events:none;user-select:none}
