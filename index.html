@@ -132,6 +132,13 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .addr-sticker i{font-style:normal;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
   color:#15161A;opacity:.6;text-decoration:underline;text-underline-offset:3px}
 .addr-sticker:hover i{opacity:1}
+/* gdy pasek jest widoczny, pierwszy blok schodzi niżej, żeby pasek nie zasłaniał nagłówka */
+body.addr-on .hero{margin-top:34px}
+@media (max-width:620px){
+  .addr-sticker{gap:8px;padding:7px 10px}
+  .addr-sticker b,.addr-sticker span{font-size:.88rem}
+  .addr-sticker i{display:none}   /* cały pasek i tak otwiera ogłoszenie z mapą */
+}
 .logo .fin-ic{width:40px;height:40px;flex:none;background:var(--logo) center/cover no-repeat;border-radius:50%;box-shadow:var(--shadow-sm)}
 .logo .fin-ic svg{display:none}
 .logo b{font-family:'Sofia Sans Condensed';font-weight:900;font-size:1.25rem;text-transform:uppercase;line-height:1}
@@ -220,6 +227,8 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .hero p.sub{font-size:clamp(1rem,2vw,1.15rem);color:#C9CBD1;max-width:380px;margin:20px 0 30px;font-weight:500;text-shadow:0 2px 14px rgba(21,22,26,.95),0 0 28px rgba(21,22,26,.85)}
 .hero p.sub b{color:var(--ink)}
 .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+/* bez podtytułu: miejsce na odręczne «z sercem» i serduszko pod nagłówkiem */
+.hero h1 + .hero-cta{margin-top:64px}
 .hero-chips{display:flex;gap:10px;flex-wrap:wrap}
 .chip{
   display:inline-flex;align-items:center;gap:8px;padding:9px 15px;
@@ -873,7 +882,6 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   <div class="container hero-grid">
     <div>
       <h1 class="disp reveal d1"><span data-i18n="hero_t1">Sushi,</span><span class="t-red" data-i18n="hero_t1b">robione</span><span class="hand"><span data-i18n="hero_t2">z sercem</span> <svg class="hrt" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-9c-1.3-3 .8-6.3 3.9-6.3 2 0 3.7 1.2 5.1 3.2 1.4-2 3.1-3.2 5.1-3.2 3.1 0 5.2 3.3 3.9 6.3-2 4.4-9 9-9 9z"/></svg></span></h1>
-      <p class="sub reveal d2" data-i18n="hero_sub">Świeże rolki, zestawy i sushi burgery z dostawą pod drzwi. Ponad 70 pozycji — wybierz swoje ulubione.</p>
       <div class="hero-cta reveal d3">
         <a href="#menu" class="btn btn-red snowy" data-snkey="hero"><span data-i18n="hero_cta1">Zamawiam!</span><span class="cta-arr"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a>
         <a href="#imprezy" class="btn"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M8 21l3-11 6 6-9 5zM11 10l1.5-4.5M14.5 13.5L19 12M13 7.5l.7-2.3M17 9l2-1"/></svg></i><span data-i18n="hero_cta2">Sushi na imprezę</span></a>
@@ -2111,6 +2119,7 @@ function annSticker(){
   const adr = ANN ? String(ANN.ann_map || '').trim() : '';
   const on = annActive() && !!adr;
   el.hidden = !on;
+  document.body.classList.toggle('addr-on', on);
   if(!on) return;
   el.querySelector('b').textContent = T[lang].addr_new;
   el.querySelector('span').textContent = adr;
