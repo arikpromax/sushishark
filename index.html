@@ -235,6 +235,17 @@ body.addr-on .hero-bg img{top:111px;height:calc(100% - 111px)}   /* pod paskiem 
 @media (max-width:760px){
   .hero{min-height:92vh;min-height:92svh;align-items:flex-end;padding:110px 0 24px}
 }
+/* komputer i tablet: nagłówek z przyciskiem z lewej pośrodku wysokości, listwa godzin na dole pośrodku całego bloku */
+@media (min-width:761px){
+  .hero{align-items:stretch}
+  .hero > .container{display:flex;flex-direction:column}
+  .hero-grid > div{flex:1;display:flex;flex-direction:column;max-width:none}
+  .hero .hero-grid h1{margin-top:auto}
+  .hero .hero-grid .hero-cta{margin-bottom:auto}
+  .hero .hero-cards{width:100%;max-width:900px;margin:40px auto 0}
+  .hero-bg::after{background:linear-gradient(90deg,rgba(11,9,8,.7) 0%,rgba(11,9,8,.35) 30%,rgba(11,9,8,0) 50%),
+                             linear-gradient(0deg,rgba(11,9,8,.94) 0%,rgba(11,9,8,.72) 150px,rgba(11,9,8,0) 300px)}
+}
 /* niski szeroki ekran (telefon poziomo, małe okno): zdjęcie mniejsze, w prawym dolnym rogu, całe obok tekstu */
 @media (max-width:900px) and (orientation:landscape){
   .hero-bg img,body.addr-on .hero-bg img{top:auto;bottom:0;right:-7vw;width:92vw;height:auto;min-width:0;
