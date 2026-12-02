@@ -195,12 +195,23 @@ body.addr-on .hero{margin-top:34px}
 .hero h1 .t-red{color:var(--red)}
 .hrt{width:.82em;height:.82em;stroke:var(--red);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.06em}
 .cta-arr{width:34px;height:34px;flex:none;border-radius:50%;background:rgba(21,22,26,.88);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:.92rem}
-.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin-top:6px}
-.h-card{background:var(--white);border-radius:18px;padding:16px 15px;display:flex;gap:12px;align-items:flex-start}
-.h-card > .ic{color:var(--red);font-size:1.55rem;margin-top:3px}
-.h-card small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:2px}
-.h-card b{font-family:'Sofia Sans Condensed';font-size:1.3rem;font-weight:900;display:block;line-height:1.1}
-.h-card .hsub{font-size:.74rem;color:var(--muted);font-weight:600}
+/* jedna listwa z trzema częściami i cienkimi przegródkami: godziny · dostawa · świeże składniki */
+.hero-cards{display:grid;grid-template-columns:repeat(3,1fr);max-width:660px;margin-top:6px;
+  background:rgba(28,30,36,.85);border:1px solid rgba(242,236,223,.08);border-radius:16px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.h-card{display:flex;gap:12px;align-items:center;padding:15px 18px;min-width:0}
+.h-card + .h-card{border-left:1px solid rgba(242,236,223,.12)}
+.h-card > .ic{color:var(--red);font-size:1.75rem;flex:none;margin:0}
+.h-card small{display:block;font-size:.74rem;color:#C9CBD1;font-weight:600;margin-bottom:3px}
+.h-card b{font-family:'Sofia Sans Condensed';font-size:1.3rem;font-weight:900;display:block;line-height:1.1;white-space:nowrap}
+.h-card b.h-soft{font-family:'Onest',sans-serif;font-size:.8rem;font-weight:600;color:#C9CBD1;white-space:normal;line-height:1.3}
+@media (max-width:620px){
+  .h-card{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px}
+  .h-card > .ic{font-size:1.5rem}
+  .h-card small{font-size:.64rem}
+  .h-card b{font-size:1.02rem}
+  .h-card b.h-soft{font-size:.66rem}
+}
 .ember{position:absolute;border-radius:50%;background:var(--red);filter:blur(1px);z-index:0;animation:emb 8s linear infinite;opacity:0}
 @keyframes emb{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}100%{transform:translate(18px,-52vh);opacity:0}}
 .e1{width:5px;height:5px;left:58%;top:70%;animation-delay:0s}
@@ -892,11 +903,15 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
       <div class="hero-cards reveal d3">
         <div class="h-card">
           <i class="ic"><svg class="fi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>
-          <div><small data-i18n="c1_t">Pn–Nd</small><b data-i18n="c1_v">11:00–21:00</b><span class="hsub" data-i18n="c1_s">Codziennie dla was</span></div>
+          <div><small data-i18n="c1_t">Godziny otwarcia</small><b data-i18n="c1_v">11:00–21:00</b></div>
         </div>
         <div class="h-card">
-          <i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M3 7h10v8H3zM13 10h4l3 3v2h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="16.5" cy="17.5" r="1.7"/></svg></i>
-          <div><small data-i18n="c2_t">Dostawa</small><b data-i18n="c2_v">~60 min</b><span class="hsub" data-i18n="c2_s">Szybko dowieziemy</span></div>
+          <i class="ic"><svg class="fi" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.3"/><circle cx="18" cy="17" r="2.3"/><path d="M8.3 17h7.4l2.3-5.2"/><path d="M14.6 6h2l1.4 5.8"/><path d="M3.5 13.5h6.2l2 3.5"/><path d="M4 10.5h4.5"/></svg></i>
+          <div><small data-i18n="c2_t">Dostawa</small><b data-i18n="c2_v">~60 min</b></div>
+        </div>
+        <div class="h-card">
+          <i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M5 19c0-8.5 5.5-14 15-14 0 9.5-5.5 15-14 15"/><path d="M5 19l8-8"/></svg></i>
+          <div><small data-i18n="c3_t">Świeże składniki</small><b class="h-soft" data-i18n="c3_v">Zawsze najwyższa jakość</b></div>
         </div>
       </div>
     </div>
@@ -1393,7 +1408,7 @@ pl:{
   hero_badge:'Jelenia Góra • ul. Krótka 3', hero_t1:'Tu zaczyna się', hero_t1b:'smak', hero_t2:'',
   hero_sub:'Świeże rolki, zestawy i sushi burgery z dostawą pod drzwi. Ponad 70 pozycji — wybierz swoje ulubione.',
   hero_cta1:'Zamawiam!', hero_cta2:'Sushi na imprezę',
-  c1_t:'Pn–Nd', c1_v:'11:00–21:00', c1_s:'Codziennie dla was', c2_t:'Dostawa', c2_v:'~60 min', c2_s:'Szybko dowieziemy',
+  c1_t:'Godziny otwarcia', c3_t:'Świeże składniki', c3_v:'Zawsze najwyższa jakość', c1_v:'11:00–21:00', c1_s:'Codziennie dla was', c2_t:'Dostawa', c2_v:'~60 min', c2_s:'Szybko dowieziemy',
   stamp_hero:'od 2025', polaroid:'nasz hit!',
   marquee:['Świeże składniki','Robione z sercem','Dostawa Jelenia Góra','Zamów online'],
   menu_tag:'Menu', menu_title1:'Cała karta.', menu_title2:'82 pozycje',
@@ -1430,7 +1445,7 @@ ua:{
   hero_badge:'Jelenia Góra • вул. Krótka 3', hero_t1:'Тут починається', hero_t1b:'смак', hero_t2:'',
   hero_sub:'Свіжі роли, сети та суші-бургери з доставкою під двері. Понад 70 позицій — обирай улюблене.',
   hero_cta1:'Замовляю!', hero_cta2:'Суші на івент',
-  c1_t:'Пн–Нд', c1_v:'11:00–21:00', c1_s:'Щодня для вас', c2_t:'Доставка', c2_v:'~60 хв', c2_s:'Швидко привеземо',
+  c1_t:'Години роботи', c3_t:'Свіжі інгредієнти', c3_v:'Завжди найвища якість', c1_v:'11:00–21:00', c1_s:'Щодня для вас', c2_t:'Доставка', c2_v:'~60 хв', c2_s:'Швидко привеземо',
   stamp_hero:'з 2025', polaroid:'наш хіт!',
   marquee:['Свіжі інгредієнти','Зроблено з серцем','Доставка Єленя-Ґура','Замовляй онлайн'],
   menu_tag:'Меню', menu_title1:'Все меню.', menu_title2:'82 позиції',
@@ -1467,7 +1482,7 @@ en:{
   hero_badge:'Jelenia Góra • Krótka 3', hero_t1:'This is where', hero_t1b:'taste begins', hero_t2:'',
   hero_sub:'Fresh rolls, sets and sushi burgers delivered to your door. Over 70 items — pick your favourites.',
   hero_cta1:'Order now!', hero_cta2:'Sushi for your event',
-  c1_t:'Mon–Sun', c1_v:'11:00–21:00', c1_s:'Open every day', c2_t:'Delivery', c2_v:'~60 min', c2_s:'Fast to your door',
+  c1_t:'Opening hours', c3_t:'Fresh ingredients', c3_v:'Always top quality', c1_v:'11:00–21:00', c1_s:'Open every day', c2_t:'Delivery', c2_v:'~60 min', c2_s:'Fast to your door',
   stamp_hero:'since 2025', polaroid:'our hit!',
   marquee:['Fresh ingredients','Made with heart','Delivery in Jelenia Góra','Order online'],
   menu_tag:'Menu', menu_title1:'Full menu.', menu_title2:'82 items',
