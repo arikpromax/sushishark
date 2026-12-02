@@ -49,9 +49,10 @@ i.ic{display:inline-flex;line-height:1;font-style:normal}
 html{scroll-behavior:smooth;overflow-x:clip;overscroll-behavior-x:none}
 /* tło strony: czarny szczotkowany metal (zdjęcie od właściciela) jako nieruchoma warstwa pod całą stroną —
    strona przewija się nad nim, więc nie ma szwów ani rozciągania na długiej stronie (działa też na iPhone) */
-html{background:#121213}
+html{background:#101011}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:#121213 url('bg-metal.webp') center/cover no-repeat}
+  background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(10,10,11,0) 35%,rgba(10,10,11,.55) 100%),
+             #101011 url('bg-metal-soft.webp') center/cover no-repeat}   /* zmiękczony i przyciemniony metal + ciemniejsze brzegi = tło «odchodzi w głąb» */
 body{
   font-family:'Onest',sans-serif;
   background:transparent;
