@@ -219,26 +219,36 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .hero-grid > div{max-width:640px}
 /* jedno ciemne zdjęcie na cały blok, bardzo powolne przybliżenie; z lewej ciemniej pod tekst */
 .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-/* zdjęcie zajmuje prawe ~⅔ bloku i miękko znika w ciemności z lewej — tekst stoi na czystym tle */
-.hero-bg img{position:absolute;top:0;right:0;width:60%;height:100%;object-fit:cover;object-position:50% center;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%);
-  animation:heroZoom 26s ease-out both}
-@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* zdjęcie w lustrzanym odbiciu na cały blok, bez przycinania i bez masek: jego czarna strona jest z lewej
+   i zlewa się z tłem pod tekstem, deska z sushi, sos i pałeczki są po prawej w całości */
+.hero-bg img{position:absolute;top:0;right:-11vw;left:auto;height:100%;width:auto;min-width:100%;max-width:none;
+  aspect-ratio:2000/1125;object-fit:cover;object-position:100% center;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%);mask-image:linear-gradient(90deg,transparent 0%,#000 16%);
+  transform-origin:60% 50%;animation:heroZoom 26s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .hero-bg::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(0deg,#0B0908 0%,rgba(11,9,8,0) 22%),
-             linear-gradient(180deg,rgba(11,9,8,.55) 0%,rgba(11,9,8,0) 20%),
-             radial-gradient(ellipse 60% 80% at 68% 50%,rgba(11,9,8,0) 40%,rgba(11,9,8,.35) 100%)}
+  background:linear-gradient(90deg,rgba(11,9,8,.7) 0%,rgba(11,9,8,.35) 30%,rgba(11,9,8,0) 50%),
+             linear-gradient(0deg,#0B0908 0%,rgba(11,9,8,0) 22%),
+             linear-gradient(180deg,rgba(11,9,8,.55) 0%,rgba(11,9,8,0) 20%)}
 .hero .container{position:relative;z-index:1}
 @media (max-width:760px){
   .hero{min-height:92vh;min-height:92svh;align-items:flex-end;padding:110px 0 44px}
 }
-/* telefon pionowo: zdjęcie tylko po prawej u góry (sama deska z sushi, sos i pałeczki poza kadrem),
-   rozpływa się w lewo i w dół; tekst stoi z lewej na dole, na ciemnym. Poziomo zostaje układ jak na komputerze. */
-@media (max-width:760px) and (orientation:portrait){
-  .hero-bg img{width:80%;height:64%;object-position:37% center;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%),linear-gradient(180deg,#000 34%,transparent 84%);
+/* niski szeroki ekran (telefon poziomo, małe okno): zdjęcie mniejsze, w prawym dolnym rogu, całe obok tekstu */
+@media (max-width:900px) and (orientation:landscape){
+  .hero-bg img{top:auto;bottom:0;right:-7vw;width:92vw;height:auto;min-width:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%),linear-gradient(180deg,transparent 0%,#000 14%);
     -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent 0%,#000 34%),linear-gradient(180deg,#000 34%,transparent 84%);
+    mask-image:linear-gradient(90deg,transparent 0%,#000 16%),linear-gradient(180deg,transparent 0%,#000 14%);
+    mask-composite:intersect}
+}
+/* telefon pionowo: zdjęcie u góry, dół deski odchodzi w prawo, tekst z lewej na dole na czarnym */
+@media (max-width:760px) and (orientation:portrait){
+  /* prawe 29% zdjęcia (sos i pałeczki) poza ekranem — w kadrze cała deska, nic nie jest przecięte w pół */
+  .hero-bg img{right:0;width:auto;min-width:0;height:64%;translate:29% 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%),linear-gradient(180deg,#000 40%,transparent 96%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 12%),linear-gradient(180deg,#000 40%,transparent 96%);
     mask-composite:intersect}
   .hero-bg::after{background:linear-gradient(180deg,rgba(11,9,8,.5) 0%,rgba(11,9,8,0) 20%)}
 }
@@ -957,7 +967,7 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
 <section class="hero" id="top">
   <!-- tło pierwszego bloku: jedno ciemne zdjęcie (Unsplash, licencja bezpłatna) z powolnym przybliżeniem -->
   <div class="hero-bg" aria-hidden="true">
-    <img src="hero-bg3.webp" alt="" fetchpriority="high">
+    <img src="hero-bg.webp" alt="" fetchpriority="high">
   </div>
   <div class="container hero-grid">
     <div>
