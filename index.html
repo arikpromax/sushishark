@@ -124,19 +124,20 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .logo{display:flex;align-items:center;gap:10px}
 /* pasek «Nowy adres» — równo, na całą szerokość, przyklejony pod nagłówkiem */
 .addr-sticker{position:absolute;left:0;right:0;top:100%;z-index:5;display:flex;align-items:center;justify-content:center;
-  gap:12px;flex-wrap:wrap;width:100%;padding:8px 16px;border:0;background:#F2ECDF;color:#15161A;cursor:pointer;
-  font-family:'Sofia Sans Condensed';line-height:1.1;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  gap:14px;flex-wrap:wrap;width:100%;padding:8px 16px;border:0;border-top:1px solid rgba(242,236,223,.08);
+  border-bottom:1px solid rgba(242,236,223,.08);background:rgba(17,18,21,.9);color:var(--ink);cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:'Onest',sans-serif;line-height:1.2;text-align:center}
 .addr-sticker[hidden]{display:none}
-.addr-sticker b{font-weight:900;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
-.addr-sticker span{font-weight:800;font-size:1rem;letter-spacing:.02em}
-.addr-sticker i{font-style:normal;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
-  color:#15161A;opacity:.6;text-decoration:underline;text-underline-offset:3px}
-.addr-sticker:hover i{opacity:1}
-/* gdy pasek jest widoczny, pierwszy blok schodzi niżej, żeby pasek nie zasłaniał nagłówka */
-body.addr-on .hero{margin-top:34px}
+.addr-sticker b{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:#C9CBD1}
+.addr-sticker b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(241,67,43,.18)}
+.addr-sticker span{font-weight:600;font-size:.88rem;letter-spacing:.03em}
+.addr-sticker i{font-style:normal;font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:#C9CBD1;opacity:.7;border-bottom:1px solid currentColor;padding-bottom:1px}
+.addr-sticker:hover i{opacity:1;color:var(--ink)}
 @media (max-width:620px){
   .addr-sticker{gap:8px;padding:7px 10px}
-  .addr-sticker b,.addr-sticker span{font-size:.88rem}
+  .addr-sticker b{font-size:.62rem;letter-spacing:.18em}
+  .addr-sticker span{font-size:.8rem}
   .addr-sticker i{display:none}   /* cały pasek i tak otwiera ogłoszenie z mapą */
 }
 .logo .fin-ic{width:40px;height:40px;flex:none;background:var(--logo) center/cover no-repeat;border-radius:50%;box-shadow:var(--shadow-sm)}
@@ -189,41 +190,52 @@ body.addr-on .hero{margin-top:34px}
 .mobile-menu.open .mm-cta{opacity:1;transform:none}
 
 /* ===== hero ===== */
-.hero{padding:150px 0 70px;overflow:hidden;position:relative}
-/* zdjęcia na cały blok: płynna zmiana co 6 s z lekkim przybliżeniem; z lewej ciemniej pod tekst */
-.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;
-  opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 7s ease-out}
-.hero-bg img.on{opacity:1;transform:scale(1)}
+/* pierwszy blok na całą wysokość ekranu, tekst na środku wysokości, dużo powietrza */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 64px;overflow:hidden;position:relative}
+.hero > .container{width:min(1180px,92%);max-width:none}
+.hero-grid > div{max-width:640px}
+/* jedno ciemne zdjęcie na cały blok, bardzo powolne przybliżenie; z lewej ciemniej pod tekst */
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+/* zdjęcie zajmuje prawe ~⅔ bloku i miękko znika w ciemności z lewej — tekst stoi na czystym tle */
+.hero-bg img{position:absolute;top:0;right:0;width:60%;height:100%;object-fit:cover;object-position:50% center;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%);
+  animation:heroZoom 26s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero-bg::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(17,18,21,.94) 0%,rgba(17,18,21,.78) 32%,rgba(17,18,21,.25) 62%,rgba(17,18,21,.35) 100%),
-             linear-gradient(0deg,#15161A 0%,rgba(21,22,26,0) 22%)}
+  background:linear-gradient(0deg,#15161A 0%,rgba(21,22,26,0) 24%),
+             linear-gradient(180deg,rgba(14,15,18,.55) 0%,rgba(14,15,18,0) 20%),
+             radial-gradient(ellipse 60% 80% at 68% 50%,rgba(14,15,18,0) 40%,rgba(14,15,18,.35) 100%)}
 .hero .container{position:relative;z-index:1}
 @media (max-width:760px){
-  .hero-bg img{object-position:62% center}
-  .hero-bg::after{background:linear-gradient(180deg,rgba(17,18,21,.55) 0%,rgba(17,18,21,.72) 55%,#15161A 100%)}
+  .hero{min-height:92vh;min-height:92svh;align-items:flex-end;padding:110px 0 44px}
+  /* telefon: zdjęcie u góry rozpływa się w dół, tekst stoi pod nim na ciemnym */
+  .hero-bg img{width:100%;height:64%;object-position:57% center;
+    -webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(14,15,18,.55) 0%,rgba(14,15,18,.05) 24%,rgba(14,15,18,.05) 38%,rgba(14,15,18,.75) 58%,#15161A 80%)}
 }
-@media (prefers-reduced-motion:reduce){.hero-bg img{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
 .hero-img{position:absolute;right:-4%;top:15%;width:min(76vw,520px);z-index:0;pointer-events:none;user-select:none}
 .hero h1 span{display:block}
 .hero h1 .t-red{color:var(--red)}
 .hrt{width:.82em;height:.82em;stroke:var(--red);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.06em}
 .cta-arr{width:34px;height:34px;flex:none;border-radius:50%;background:rgba(21,22,26,.88);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:.92rem}
-/* jedna listwa z trzema częściami i cienkimi przegródkami: godziny · dostawa · świeże składniki */
-.hero-cards{display:grid;grid-template-columns:repeat(3,1fr);max-width:660px;margin-top:6px;
-  background:rgba(28,30,36,.85);border:1px solid rgba(242,236,223,.08);border-radius:16px;
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.h-card{display:flex;gap:12px;align-items:center;padding:15px 18px;min-width:0}
-.h-card + .h-card{border-left:1px solid rgba(242,236,223,.12)}
-.h-card > .ic{color:var(--red);font-size:1.75rem;flex:none;margin:0}
-.h-card small{display:block;font-size:.74rem;color:#C9CBD1;font-weight:600;margin-bottom:3px}
-.h-card b{font-family:'Sofia Sans Condensed';font-size:1.3rem;font-weight:900;display:block;line-height:1.1;white-space:nowrap}
-.h-card b.h-soft{font-family:'Onest',sans-serif;font-size:.8rem;font-weight:600;color:#C9CBD1;white-space:normal;line-height:1.3}
+/* trzy części bez tła: tylko cienka linia nad nimi i cienkie przegródki — godziny · dostawa · świeże składniki */
+.hero-cards{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;max-width:640px;margin-top:54px;
+  padding-top:22px;border-top:1px solid rgba(242,236,223,.14)}
+.h-card{display:flex;gap:12px;align-items:center;padding:0 30px;min-width:0}
+.h-card:first-child{padding-left:0}
+.h-card + .h-card{border-left:1px solid rgba(242,236,223,.14)}
+.h-card > .ic{color:var(--red);font-size:1.4rem;flex:none;margin:0}
+.h-card small{display:block;font-size:.68rem;color:#9EA0A8;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.h-card b{font-family:'Sofia Sans Condensed';font-size:1.2rem;font-weight:700;letter-spacing:.04em;display:block;line-height:1.1;white-space:nowrap}
+.h-card b.h-soft{font-family:'Onest',sans-serif;font-size:.8rem;font-weight:500;letter-spacing:0;color:#C9CBD1;white-space:normal;line-height:1.3}
 @media (max-width:620px){
-  .h-card{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px}
-  .h-card > .ic{font-size:1.5rem}
-  .h-card small{font-size:.64rem}
-  .h-card b{font-size:1.02rem}
+  .hero-cards{grid-template-columns:repeat(3,1fr);margin-top:34px;padding-top:18px}
+  .h-card{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px}
+  .h-card:first-child{padding-left:0}
+  .h-card > .ic{font-size:1.25rem}
+  .h-card small{font-size:.58rem;letter-spacing:.1em}
+  .h-card b{font-size:1rem}
   .h-card b.h-soft{font-size:.66rem}
 }
 .ember{position:absolute;border-radius:50%;background:var(--red);filter:blur(1px);z-index:0;animation:emb 8s linear infinite;opacity:0}
@@ -245,9 +257,12 @@ body.addr-on .hero{margin-top:34px}
 .hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.3}}
 .hero h1{font-size:clamp(3.2rem,9.5vw,6.4rem);font-weight:900;position:relative}
-/* nagłówek: spokojna linia «Tu zaczyna się» i ogromne czerwone «smak» */
-.hero h1 .h-kick{font-size:.46em;letter-spacing:.09em;line-height:1.05;color:var(--ink);margin-bottom:.12em}
-.hero h1 .h-big{font-size:1.6em;line-height:.86;letter-spacing:.01em}
+/* nagłówek: drobna, rozstrzelona linia «Tu zaczyna się» i duże jasne «smak» — czerwona tylko kropka */
+.hero h1 .h-kick{font-family:'Onest',sans-serif;font-size:clamp(.78rem,1.6vw,.95rem);font-weight:500;letter-spacing:.42em;
+  line-height:1.2;color:#C9CBD1;margin:0 0 .9rem .2em}
+.hero h1 .h-big{font-size:1.55em;line-height:.84;letter-spacing:.015em;color:var(--ink);font-weight:800}
+.hero h1 .h-big span{display:inline}
+.hero h1 .h-big .h-dot{font-style:normal;color:var(--red)}
 .hero h1 .hand{
   display:block;color:var(--red);font-size:clamp(2.6rem,7.5vw,5rem);
   transform:rotate(-3deg);margin:-8px 0 0 8%;font-weight:700;text-transform:none;letter-spacing:0;
@@ -256,7 +271,13 @@ body.addr-on .hero{margin-top:34px}
 .hero p.sub b{color:var(--ink)}
 .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:30px}
 /* bez podtytułu: miejsce na odręczne «z sercem» i serduszko pod nagłówkiem */
-.hero h1 + .hero-cta{margin-top:34px}
+.hero h1 + .hero-cta{margin-top:42px}
+/* drugi przycisk: przezroczysty z cienką ramką */
+.btn-ghost{background:transparent;border:1px solid rgba(242,236,223,.34);color:var(--ink);padding:16px 28px;font-weight:700}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(242,236,223,.06)}
+.btn-ghost:has(.cta-arr){padding:10px 10px 10px 28px;gap:18px}
+.btn-ghost .cta-arr{background:rgba(242,236,223,.1);color:var(--ink)}
+.btn-ghost:hover .cta-arr{background:var(--red);color:#fff}
 .hero-chips{display:flex;gap:10px;flex-wrap:wrap}
 .chip{
   display:inline-flex;align-items:center;gap:8px;padding:9px 15px;
@@ -905,18 +926,15 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
-  <!-- tło pierwszego bloku: 3 zdjęcia (Unsplash, licencja bezpłatna) zmieniają się płynnie -->
+  <!-- tło pierwszego bloku: jedno ciemne zdjęcie (Unsplash, licencja bezpłatna) z powolnym przybliżeniem -->
   <div class="hero-bg" aria-hidden="true">
-    <img src="hero-bg1.webp" alt="" class="on">
-    <img src="hero-bg2.webp" alt="" loading="lazy">
-    <img src="hero-bg3.webp" alt="" loading="lazy">
+    <img src="hero-bg3.webp" alt="" fetchpriority="high">
   </div>
   <div class="container hero-grid">
     <div>
-      <h1 class="disp reveal d1"><span class="h-kick" data-i18n="hero_t1">Tu zaczyna się</span><span class="t-red h-big" data-i18n="hero_t1b">smak</span></h1>
+      <h1 class="disp reveal d1"><span class="h-kick" data-i18n="hero_t1">Tu zaczyna się</span><span class="h-big"><span data-i18n="hero_t1b">smak</span><i class="h-dot">.</i></span></h1>
       <div class="hero-cta reveal d3">
-        <a href="#menu" class="btn btn-red snowy" data-snkey="hero"><span data-i18n="hero_cta1">Zamawiam!</span><span class="cta-arr"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a>
-        <a href="#imprezy" class="btn"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M8 21l3-11 6 6-9 5zM11 10l1.5-4.5M14.5 13.5L19 12M13 7.5l.7-2.3M17 9l2-1"/></svg></i><span data-i18n="hero_cta2">Sushi na imprezę</span></a>
+        <a href="#menu" class="btn btn-ghost snowy" data-snkey="hero"><span data-i18n="hero_cta1">Zamawiam!</span><span class="cta-arr"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a>
       </div>
       <div class="hero-cards reveal d3">
         <div class="h-card">
@@ -2050,18 +2068,6 @@ function hwClose(){
 }
 window.addEventListener('load', function(){ setTimeout(hwOpen, 800); });
 
-/* tło pierwszego bloku: płynna zmiana zdjęć co 6 s (bez animacji przy «ograniczonym ruchu») */
-(function(){
-  const imgs = document.querySelectorAll('.hero-bg img');
-  if(imgs.length < 2) return;
-  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
-  let i = 0;
-  setInterval(function(){
-    imgs[i].classList.remove('on');
-    i = (i + 1) % imgs.length;
-    imgs[i].classList.add('on');
-  }, 6000);
-})();
 
 /* ---------- lajki ----------
    Serduszko na każdej pozycji z bazy (p.dbId). Liczba z tabeli item_likes,
