@@ -210,7 +210,7 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 
 /* ===== hero ===== */
 /* pierwszy blok na całą wysokość ekranu, tekst na środku wysokości, dużo powietrza */
-.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 64px;overflow:hidden;position:relative;
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 48px;overflow:hidden;position:relative;
   background:linear-gradient(180deg,#0B0908 0%,#0B0908 80%,rgba(11,9,8,0) 100%)}   /* ciepły czarny jak krawędzie zdjęcia; na dole miękko przechodzi w metalowe tło strony */
 .hero > .container{width:min(1180px,92%);max-width:none}
 .hero-grid > div{max-width:640px}
@@ -229,8 +229,10 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
              linear-gradient(0deg,#0B0908 0%,rgba(11,9,8,0) 22%),
              linear-gradient(180deg,rgba(11,9,8,.55) 0%,rgba(11,9,8,0) 20%)}
 .hero .container{position:relative;z-index:1}
+/* menu zaraz pod pierwszym blokiem — bez dużej pustej przerwy */
+#menu{padding-top:28px}
 @media (max-width:760px){
-  .hero{min-height:92vh;min-height:92svh;align-items:flex-end;padding:110px 0 44px}
+  .hero{min-height:92vh;min-height:92svh;align-items:flex-end;padding:110px 0 32px}
 }
 /* niski szeroki ekran (telefon poziomo, małe okno): zdjęcie mniejsze, w prawym dolnym rogu, całe obok tekstu */
 @media (max-width:900px) and (orientation:landscape){
