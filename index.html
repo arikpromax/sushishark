@@ -144,6 +144,28 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .logo .fin-ic svg{display:none}
 .logo b{font-family:'Sofia Sans Condensed';font-weight:900;font-size:1.25rem;text-transform:uppercase;line-height:1}
 .logo small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.24em;color:var(--red);text-transform:uppercase}
+/* podpis w nagłówku: SUSHI SHARK | pinezka JELENIA GÓRA */
+.logo-lock{display:flex;align-items:center;gap:14px;font-family:'Onest',sans-serif;text-transform:uppercase;color:var(--ink)}
+.logo .logo-lock b{font-family:'Onest',sans-serif;font-size:1.05rem;font-weight:800;line-height:.95;letter-spacing:.01em}
+.logo-lock .ll-line{width:1px;height:30px;background:rgba(242,236,223,.4);flex:none}
+.logo-lock .ll-city{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.logo-lock svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:none}
+@media (max-width:480px){
+  .logo-lock{gap:9px}
+  .logo .logo-lock b{font-size:.9rem}
+  .logo-lock .ll-line{height:26px}
+  .logo-lock .ll-city{gap:5px;font-size:.62rem;letter-spacing:.04em}
+  .logo-lock svg{width:14px;height:14px}
+}
+/* wąskie telefony: mniejsza ikonka logo i bez globusa przy języku, żeby menu zmieściło się w wierszu */
+@media (max-width:420px){
+  .logo{gap:8px}
+  .logo .fin-ic{width:34px;height:34px}
+  .logo-lock{gap:7px}
+  .logo .logo-lock b{font-size:.84rem}
+  .logo-lock .ll-city{font-size:.58rem;letter-spacing:.03em}
+  .lang-btn > .ic:first-child{display:none}
+}
 .nav-links{display:flex;align-items:center;gap:24px;font-weight:700;font-size:.93rem}
 .nav-links a{border-bottom:2px solid transparent;transition:.2s}
 .nav-links a:hover{border-color:var(--red);color:var(--red)}
@@ -258,19 +280,6 @@ header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 @keyframes blink{50%{opacity:.3}}
 .hero h1{font-size:clamp(3.2rem,9.5vw,6.4rem);font-weight:900;position:relative}
 /* nagłówek: drobna, rozstrzelona linia «Tu zaczyna się» i duże jasne «smak» — czerwona tylko kropka */
-/* podpis marki nad nagłówkiem: SUSHI SHARK | pinezka JELENIA GÓRA */
-.hero-brand{display:flex;align-items:center;gap:22px;margin-bottom:44px;font-family:'Onest',sans-serif;text-transform:uppercase;color:var(--ink)}
-.hero-brand b{font-size:1.7rem;font-weight:800;line-height:.95;letter-spacing:.01em}
-.hero-brand .hb-line{width:1px;height:46px;background:rgba(242,236,223,.4);flex:none}
-.hero-brand .hb-city{display:inline-flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:700;letter-spacing:.05em}
-.hero-brand svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:none}
-@media (max-width:620px){
-  .hero-brand{gap:14px;margin-bottom:28px}
-  .hero-brand b{font-size:1.25rem}
-  .hero-brand .hb-line{height:34px}
-  .hero-brand .hb-city{gap:8px;font-size:.82rem}
-  .hero-brand svg{width:20px;height:20px}
-}
 .hero h1 .h-kick{font-family:'Onest',sans-serif;font-size:clamp(.78rem,1.6vw,.95rem);font-weight:500;letter-spacing:.42em;
   line-height:1.2;color:#C9CBD1;margin:0 0 .9rem .2em}
 .hero h1 .h-big{font-size:1.55em;line-height:.84;letter-spacing:.015em;color:var(--ink);font-weight:800}
@@ -895,7 +904,7 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   <div class="container nav">
     <a href="#top" class="logo">
       <span class="fin-ic"><svg viewBox="0 0 64 64"><path d="M8 52C16 30 32 16 56 12c-4 8-5 15-3 22 6 4 9 9 11 16-7-2-13-2-19 0-3 6-8 10-15 13 1-6 2-11 4-15-9-1-18 0-26 4z"/></svg></span>
-      <span><b>Sushi Shark</b><small data-i18n="logo_sub">Jelenia Góra</small></span>
+      <span class="logo-lock"><b>Sushi<br>Shark</b><span class="ll-line"></span><span class="ll-city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg><span data-i18n="logo_sub">Jelenia Góra</span></span></span>
     </a>
 
     <nav class="nav-links">
@@ -945,7 +954,6 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   </div>
   <div class="container hero-grid">
     <div>
-      <div class="hero-brand reveal d1"><b>Sushi<br>Shark</b><span class="hb-line"></span><span class="hb-city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>Jelenia Góra</span></div>
       <h1 class="disp reveal d1"><span class="h-kick" data-i18n="hero_t1">Tu zaczyna się</span><span class="h-big"><span data-i18n="hero_t1b">smak</span><i class="h-dot">.</i></span></h1>
       <div class="hero-cta reveal d3">
         <a href="#menu" class="btn btn-ghost snowy" data-snkey="hero"><span data-i18n="hero_cta1">Zamawiam!</span><span class="cta-arr"><i class="ic"><svg class="fi" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></span></a>
