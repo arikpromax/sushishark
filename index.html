@@ -189,7 +189,21 @@ body.addr-on .hero{margin-top:34px}
 .mobile-menu.open .mm-cta{opacity:1;transform:none}
 
 /* ===== hero ===== */
-.hero{padding:150px 0 70px;overflow:hidden}
+.hero{padding:150px 0 70px;overflow:hidden;position:relative}
+/* zdjęcia na cały blok: płynna zmiana co 6 s z lekkim przybliżeniem; z lewej ciemniej pod tekst */
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;
+  opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 7s ease-out}
+.hero-bg img.on{opacity:1;transform:scale(1)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(17,18,21,.94) 0%,rgba(17,18,21,.78) 32%,rgba(17,18,21,.25) 62%,rgba(17,18,21,.35) 100%),
+             linear-gradient(0deg,#15161A 0%,rgba(21,22,26,0) 22%)}
+.hero .container{position:relative;z-index:1}
+@media (max-width:760px){
+  .hero-bg img{object-position:62% center}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(17,18,21,.55) 0%,rgba(17,18,21,.72) 55%,#15161A 100%)}
+}
+@media (prefers-reduced-motion:reduce){.hero-bg img{transition:none;transform:none}}
 .hero-img{position:absolute;right:-4%;top:15%;width:min(76vw,520px);z-index:0;pointer-events:none;user-select:none}
 .hero h1 span{display:block}
 .hero h1 .t-red{color:var(--red)}
@@ -833,9 +847,8 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   .price{font-size:1.25rem}
   .add-btn{width:38px;height:38px}
 }
-/* telefon: jasny zestaw na talerzu schodzi w prawo i ciemnieje pod tekstem, żeby napisy były czytelne */
+/* telefon: napisy na zdjęciu — lekki cień dla czytelności */
 @media (max-width:620px){
-  .hero-img{width:72vw;right:-20%;top:27%;opacity:.55}
   .hero h1,.hero p.sub{text-shadow:0 2px 14px rgba(0,0,0,.85)}
 }
 </style>
@@ -892,7 +905,12 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
-  <img class="hero-img" src="hero-set2.webp" alt="" aria-hidden="true">
+  <!-- tło pierwszego bloku: 3 zdjęcia (Unsplash, licencja bezpłatna) zmieniają się płynnie -->
+  <div class="hero-bg" aria-hidden="true">
+    <img src="hero-bg1.webp" alt="" class="on">
+    <img src="hero-bg2.webp" alt="" loading="lazy">
+    <img src="hero-bg3.webp" alt="" loading="lazy">
+  </div>
   <div class="container hero-grid">
     <div>
       <h1 class="disp reveal d1"><span class="h-kick" data-i18n="hero_t1">Tu zaczyna się</span><span class="t-red h-big" data-i18n="hero_t1b">smak</span></h1>
@@ -2031,6 +2049,19 @@ function hwClose(){
   try{ localStorage.setItem('hw2026', '1'); }catch(e){}
 }
 window.addEventListener('load', function(){ setTimeout(hwOpen, 800); });
+
+/* tło pierwszego bloku: płynna zmiana zdjęć co 6 s (bez animacji przy «ograniczonym ruchu») */
+(function(){
+  const imgs = document.querySelectorAll('.hero-bg img');
+  if(imgs.length < 2) return;
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  let i = 0;
+  setInterval(function(){
+    imgs[i].classList.remove('on');
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add('on');
+  }, 6000);
+})();
 
 /* ---------- lajki ----------
    Serduszko na każdej pozycji z bazy (p.dbId). Liczba z tabeli item_likes,
