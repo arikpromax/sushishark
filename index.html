@@ -122,19 +122,16 @@ header{position:fixed;top:0;left:0;right:0;z-index:900;background:var(--paper);t
 header.scrolled{border-bottom:1px solid rgba(242,236,223,.14);padding:10px 0}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .logo{display:flex;align-items:center;gap:10px}
-/* naklejka «Nowy adres» — przyklejona taśmą pod logo, lekko krzywo */
-.nav{position:relative}
-.addr-sticker{position:absolute;left:44px;top:calc(100% + 2px);z-index:5;transform:rotate(-5deg);transform-origin:20% 0;
-  background:#F2ECDF;color:#15161A;border:0;border-radius:5px;padding:8px 13px 7px;text-align:left;line-height:1.05;
-  cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.6) inset;animation:stickIn .6s ease-out both}
+/* pasek «Nowy adres» — równo, na całą szerokość, przyklejony pod nagłówkiem */
+.addr-sticker{position:absolute;left:0;right:0;top:100%;z-index:5;display:flex;align-items:center;justify-content:center;
+  gap:12px;flex-wrap:wrap;width:100%;padding:8px 16px;border:0;background:#F2ECDF;color:#15161A;cursor:pointer;
+  font-family:'Sofia Sans Condensed';line-height:1.1;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .addr-sticker[hidden]{display:none}
-.addr-sticker b{display:block;font-family:'Sofia Sans Condensed';font-weight:900;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
-.addr-sticker span{display:block;font-family:'Sofia Sans Condensed';font-weight:800;font-size:.86rem;margin-top:1px;white-space:nowrap}
-.addr-sticker::before{content:"";position:absolute;top:-8px;left:50%;width:46px;height:16px;transform:translateX(-50%) rotate(4deg);
-  background:rgba(242,236,223,.42);box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.addr-sticker:hover{transform:rotate(-3deg) scale(1.04)}
-@keyframes stickIn{0%{opacity:0;transform:rotate(-14deg) scale(.6)}70%{opacity:1;transform:rotate(-3deg) scale(1.05)}100%{transform:rotate(-5deg) scale(1)}}
-@media (prefers-reduced-motion:reduce){.addr-sticker{animation:none}}
+.addr-sticker b{font-weight:900;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.addr-sticker span{font-weight:800;font-size:1rem;letter-spacing:.02em}
+.addr-sticker i{font-style:normal;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  color:#15161A;opacity:.6;text-decoration:underline;text-underline-offset:3px}
+.addr-sticker:hover i{opacity:1}
 .logo .fin-ic{width:40px;height:40px;flex:none;background:var(--logo) center/cover no-repeat;border-radius:50%;box-shadow:var(--shadow-sm)}
 .logo .fin-ic svg{display:none}
 .logo b{font-family:'Sofia Sans Condensed';font-weight:900;font-size:1.25rem;text-transform:uppercase;line-height:1}
@@ -823,13 +820,14 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
 <body>
 
 <header id="header">
+  <!-- pasek z nowym adresem pod nagłówkiem, na całą szerokość — widać, dopóki działa ogłoszenie z panelu -->
+  <button type="button" class="addr-sticker" id="addrSticker" onclick="annOpen(0, true)" hidden><b></b><span></span><i></i></button>
   <div class="container nav">
     <a href="#top" class="logo">
       <span class="fin-ic"><svg viewBox="0 0 64 64"><path d="M8 52C16 30 32 16 56 12c-4 8-5 15-3 22 6 4 9 9 11 16-7-2-13-2-19 0-3 6-8 10-15 13 1-6 2-11 4-15-9-1-18 0-26 4z"/></svg></span>
       <span><b>Sushi Shark</b><small data-i18n="logo_sub">Jelenia Góra</small></span>
     </a>
-    <!-- naklejka z nowym adresem — widać, dopóki działa ogłoszenie z panelu -->
-    <button type="button" class="addr-sticker" id="addrSticker" onclick="annOpen(0, true)" hidden><b></b><span></span></button>
+
     <nav class="nav-links">
       <a href="#menu" data-i18n="nav_menu">Menu</a>
       <a href="#imprezy" data-i18n="nav_events">Imprezy</a>
@@ -872,8 +870,6 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
   <img class="hero-img" src="hero-set.webp" alt="" aria-hidden="true">
-  <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span>
-  <span class="ember e5"></span><span class="ember e6"></span><span class="ember e7"></span><span class="ember e8"></span>
   <div class="container hero-grid">
     <div>
       <h1 class="disp reveal d1"><span data-i18n="hero_t1">Sushi,</span><span class="t-red" data-i18n="hero_t1b">robione</span><span class="hand"><span data-i18n="hero_t2">z sercem</span> <svg class="hrt" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-9c-1.3-3 .8-6.3 3.9-6.3 2 0 3.7 1.2 5.1 3.2 1.4-2 3.1-3.2 5.1-3.2 3.1 0 5.2 3.3 3.9 6.3-2 4.4-9 9-9 9z"/></svg></span></h1>
@@ -2117,7 +2113,8 @@ function annSticker(){
   el.hidden = !on;
   if(!on) return;
   el.querySelector('b').textContent = T[lang].addr_new;
-  el.querySelector('span').textContent = adr.split(',')[0];
+  el.querySelector('span').textContent = adr;
+  el.querySelector('i').textContent = T[lang].ann_map;
   el.setAttribute('aria-label', T[lang].addr_new + ' ' + adr);
 }
 function annInit(x){ ANN = x || null; annSticker(); setTimeout(annOpen, 700); }
