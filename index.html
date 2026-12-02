@@ -252,7 +252,10 @@ body.addr-on .hero-bg img{top:111px;height:calc(100% - 111px)}   /* pod paskiem 
     mask-image:linear-gradient(90deg,transparent 0%,#000 12%),linear-gradient(180deg,transparent 0%,#000 9%,#000 52%,transparent 97%);
     mask-composite:intersect}
   body.addr-on .hero-bg img{top:106px;height:54%}
-  .hero-bg::after{background:none}
+  /* lekkie przyciemnienie z lewej, żeby napis czytał się nawet gdy wchodzi na zdjęcie */
+  .hero-bg::after{background:linear-gradient(90deg,rgba(11,9,8,.7) 0%,rgba(11,9,8,.3) 40%,rgba(11,9,8,0) 62%)}
+  /* napis «Tu zaczyna się / SMAK.» wyżej, przycisk i godziny zostają na miejscu */
+  .hero .hero-grid h1 + .hero-cta{margin-top:clamp(64px,calc(29vw - 30px),110px)}   /* na wąskich mniej, żeby nie wchodził na sushi */
 }
 @media (prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
 .hero-img{position:absolute;right:-4%;top:15%;width:min(76vw,520px);z-index:0;pointer-events:none;user-select:none}
