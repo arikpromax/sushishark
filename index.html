@@ -993,9 +993,6 @@ footer{background:#0E0F12;color:var(--ink);border-top:var(--bd);padding:46px 0 3
   </div>
 </section>
 
-<!-- ===== MARQUEE ===== -->
-<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
-
 <!-- ===== MENU ===== -->
 <section id="menu">
   <div class="container">
@@ -1866,8 +1863,10 @@ function setLang(l){
 
 /* ---------- marquee ---------- */
 function buildMarquee(){
+  const el = $('#marquee');   /* czerwoną taśmę pod pierwszym blokiem usunięto — bez niej nic nie robimy */
+  if(!el) return;
   const half = T[lang].marquee.map(w=>`<span>${w}${ICO.maki}</span>`).join('');
-  $('#marquee').innerHTML = half + half + half + half;
+  el.innerHTML = half + half + half + half;
 }
 
 /* ---------- tabs ---------- */
